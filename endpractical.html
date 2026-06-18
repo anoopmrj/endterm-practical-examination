@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Age Calculator</h2>
+
+    <label for="dob">Select Your Date of Birth</label>
+    <input type="date" id="dob">
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div id="result"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 320px;
+}
+
+h2 {
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #222;
+    font-weight: bold;
+}
+function calculateAge() {
+    const dob = document.getElementById("dob").value;
+
+    if (!dob) {
+        document.getElementById("result").innerHTML = "Please select your birth date.";
+        return;
+    }
+
+    const birthDate = new Date(dob);
+    const today = new Date();
+
+    if (birthDate > today) {
+        document.getElementById("result").innerHTML = "Birth date cannot be in the future.";
+        return;
+    }
+
+    // Calculate years
+    let years = today.getFullYear() - birthDate.getFullYear();
+
+    const birthdayThisYear = new Date(
+        today.getFullYear(),
+        birthDate.getMonth(),
+        birthDate.getDate()
+    );
+
+    if (today < birthdayThisYear) {
+        years--;
+    }
+
+    // Last birthday
+    const lastBirthday = new Date(
+        birthDate.getFullYear() + years,
+        birthDate.getMonth(),
+        birthDate.getDate()
+    );
+
+    // Days since last birthday
+    const diffTime = today - lastBirthday;
+    const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    document.getElementById("result").innerHTML =
+        `You are <strong>${years}</strong> years and <strong>${days}</strong> days old.`;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
